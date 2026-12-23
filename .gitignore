@@ -1,0 +1,6 @@
+.pio/
+__pycache__/
+*.avi
+*.mp4
+*.mkv
+software/test/*.exe

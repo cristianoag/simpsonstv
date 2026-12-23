@@ -1,0 +1,21 @@
+{
+  "build": {
+    "arduino": {"memory_type": "qio_opi"},
+    "core": "esp32",
+    "extra_flags": ["-DARDUINO_ESP32S3_DEV", "-DARDUINO_RUNNING_CORE=1", "-DARDUINO_EVENT_RUNNING_CORE=1", "-DBOARD_HAS_PSRAM"],
+    "f_cpu": "240000000L",
+    "f_flash": "80000000L",
+    "flash_mode": "qio",
+    "psram_type": "opi",
+    "mcu": "esp32s3",
+    "variant": "esp32s3"
+  },
+  "connectivity": ["wifi", "bluetooth"],
+  "debug": {"default_tool": "esp-builtin", "openocd_target": "esp32s3.cfg"},
+  "frameworks": ["arduino"],
+  "name": "ESP32-4848S040 (16 MB QIO flash, 8 MB OPI PSRAM)",
+  "url": "https://www.aliexpress.com/item/1005008797813823.html",
+  "platforms": ["espressif32"],
+  "upload": {"flash_size": "16MB", "maximum_ram_size": 327680, "maximum_size": 16777216, "require_upload_port": true, "speed": 921600},
+  "vendor": "Guition-compatible 86-box panel"
+}
