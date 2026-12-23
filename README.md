@@ -35,7 +35,11 @@ touch board, ESP32-S3).
 1. **Print** the parts in [hardware/stl](hardware/stl). Print `coupon.stl` first
    to check that your board and cables fit. See the
    [printing and assembly guide](hardware/README.md).
-2. **Flash** the firmware with [PlatformIO](https://platformio.org/):
+2. **Flash** the ready-made firmware from the [firmware](firmware) folder: open
+   [ESP Tool](https://espressif.github.io/esptool-js/) in Chrome or Edge,
+   connect the board and program `simpsons-tv-full.bin` at address `0x0`.
+   See the [quick steps](firmware/README.md). To build it yourself with
+   [PlatformIO](https://platformio.org/) instead:
 
    ```powershell
    pio run -d software -t upload --upload-port COM3
@@ -58,6 +62,7 @@ More detail on controls, list files, video formats and troubleshooting is in the
 | Folder | Contents |
 | --- | --- |
 | [hardware](hardware) | OpenSCAD model, STL files, previews |
+| [firmware](firmware) | Ready-to-flash binaries and flashing steps |
 | [software](software) | ESP32 firmware (PlatformIO), video converter, tests |
 
 ## Status

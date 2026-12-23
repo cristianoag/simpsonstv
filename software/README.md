@@ -4,6 +4,9 @@ Arduino firmware for the ESP32-4848S040, built with PlatformIO.
 
 ## Flash
 
+To flash without building, use the [ready-made firmware](../firmware/README.md).
+To build from source:
+
 ```powershell
 pio run -d software
 pio run -d software -t upload --upload-port COM3
