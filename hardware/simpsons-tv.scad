@@ -8,7 +8,7 @@ part = "assembly"; // [assembly, exploded, body, screen_frame, knob, grille, bac
 
 /* [Board - check against yours] */
 board = 86;            // square stock shell, width and height
-board_t = 10;          // glass to the back of the stock rear cover
+board_t = 12;          // glass to the back of the stock rear cover
 // Port centres measured from the bottom edge of the board, with the ports on
 // the LEFT as seen from the front.
 usb_up = 50.5;
@@ -27,7 +27,7 @@ speaker_d = 28;
 /* [Fit] */
 fit = 0.4;             // clearance around the board, per side
 play = 0.15;           // clearance for inserts, per side
-pilot_d = 2.8;         // for M3 x 10 countersunk self-tapping screws
+pilot_d = 2.6;         // for M3 x 10 countersunk self-tapping screws
 
 /* [Hidden] */
 $fn = 64;
@@ -48,9 +48,9 @@ knob_z = [zc + 22, zc + 5];
 knob_d = 13.5;
 grille = [11, 27];
 grille_z = zc - 23.5;
-boss = [[right - 5, 6], [right - 5, H - 6]];
-tongue_z = [20, 72];
-tongue_len = 12;
+boss = [[right - 5, 6], [right - 5, H - 6], [5 - left, 6], [5 - left, H - 6]];
+left_boss_y = 30;      // the left bosses start behind the board
+peg_z = [board_z0 + 10, board_z0 + board - 10]; // clear of the screw bosses
 leg_at = [[-35, 9], [-35, D - 9], [right - 11, 9], [right - 11, D - 9]];
 leg_h = 10;
 box = [62, 30, 13];    // antenna box
@@ -89,16 +89,30 @@ module crt(w, h, r = 4) offset(r) offset(-r) intersection() {
 
 // ---------------------------------------------------------------- cabinet
 
-module boss_blank(b, grow = 0) ext(wall - 0.1, shell_d + grow) hull() {
+// Where a boss joins the two walls of its corner.
+function boss_corner(b) = [b[0] > 0 ? right - 2.2 : 2.2 - left, b[1] > H / 2 ? H - 2.2 : 2.2];
+
+module boss_2d(b, grow = 0) hull() {
     at(b[1], b[0]) circle(d = 7 + 2 * grow);
-    at(b[1] > H / 2 ? H - 2.2 : 2.2, right - 2.2) square(1 + 2 * grow, center = true);
+    translate(boss_corner(b)) square(1 + 2 * grow, center = true);
 }
 
-// Ribs that centre the board; they start on the front wall so they print
-// without support.
+// The right bosses run from the front wall. The left ones must leave room for
+// the board, so they grow out of the corner on a 45 degree ramp.
+module boss_blank(b, grow = 0)
+    if (b[0] > 0) ext(wall - 0.1, shell_d + grow) boss_2d(b, grow);
+    else {
+        ext(left_boss_y, shell_d + grow) boss_2d(b, grow);
+        hull() {
+            ext(left_boss_y, left_boss_y + 0.01) boss_2d(b, grow);
+            ext(left_boss_y - 9, left_boss_y - 8.99) translate(boss_corner(b))
+                square(1, center = true);
+        }
+    }
+
+// Pads that centre the board vertically; they start on the front wall so they
+// print without support.
 module locators() {
-    for (z = [[wall - 0.1, 8.5], [H - 8.5, H - wall + 0.1]])
-        translate([board / 2 + fit, wall - 0.1, z[0]]) cube([1.5, glass_y + 9, z[1] - z[0]]);
     for (x = [-25, 25]) {
         translate([x - 2, wall - 0.1, wall - 0.1]) cube([4, 12, board_z0 - fit - wall + 0.1]);
         translate([x - 2, wall - 0.1, board_z0 + board + fit])
@@ -149,11 +163,8 @@ module body() {
         for (b = boss) {
             ext(shell_d - 10, shell_d + 1) at(b[1], b[0]) circle(d = pilot_d);
             translate([b[0], shell_d - 1, b[1]]) rotate([-90, 0, 0])
-                cylinder(d1 = pilot_d, d2 = 3.4, h = 1.01);
+                cylinder(d1 = pilot_d, d2 = 3.2, h = 1.01);
         }
-        // catches for the back cover tongues
-        for (z = tongue_z)
-            translate([-left + 1, shell_d - tongue_len - 0.2, z - 5.4]) cube([1.2, 3.4, 10.8]);
         // seat for the antenna box and holes for the legs
         translate([box_x - box[0] / 2 - play, box_y - play, H - 0.6])
             cube([box[0] + 2 * play, box[1] + 2 * play, 2]);
@@ -211,13 +222,15 @@ module speaker_slots() for (i = [-3 : 3])
     let (half = sqrt(max(0, pow(speaker_d / 2 - 2, 2) - pow(i * 3.5, 2))))
         ext(shell_d - 1, D + 1) at(zc - 8 + i * 3.5, 6) rrect(2 * half, 1.8, 0.8);
 
-module tongue(z) {
-    x0 = -left + wall + 0.2;
-    translate([x0, shell_d - tongue_len, z - 5]) cube([1.6, tongue_len + 0.1, 10]);
-    // 45 degree nub that clicks into the catch in the side wall
-    translate([0, 0, z - 5]) linear_extrude(10) polygon([
-        [x0 + 0.01, shell_d - tongue_len], [x0 - 0.9, shell_d - tongue_len + 0.9],
-        [x0 - 0.9, shell_d - tongue_len + 1.6], [x0 + 0.01, shell_d - tongue_len + 2.5]]);
+// Stops the board sliding away from its ports: a finger beside its right edge,
+// carried by a web from the standoff.
+module board_stop(z) {
+    edge = board / 2 + fit;
+    back_y = glass_y + board_t + 0.2;
+    translate([36.5, back_y, z - 1]) cube([edge + 1 - 36.5, shell_d - back_y + 0.01, 2]);
+    translate([0, 0, z - 2]) linear_extrude(4) polygon([
+        [edge, back_y + 1], [edge, back_y - 4], [edge + 1, back_y - 5],
+        [edge + 1.5, back_y - 5], [edge + 1.5, back_y + 1]]);
 }
 
 module back() {
@@ -230,12 +243,11 @@ module back() {
                     outline(wall + 1.45);
                 }
                 for (b = boss) boss_blank(b, 0.4);
-                for (z = tongue_z) translate([-left, shell_d - 3, z - 6]) cube([6, 4, 12]);
             }
-            for (z = tongue_z) tongue(z);
             // pegs that hold the stock rear cover (0.2 mm left for foam tape)
-            for (x = [-36.5, 36.5], z = [board_z0 + 6, board_z0 + board - 6])
+            for (x = [-36.5, 36.5], z = peg_z)
                 ext(glass_y + board_t + 0.2, shell_d + 0.01) at(z, x) circle(d = 7);
+            for (z = peg_z) board_stop(z);
             // speaker seat
             ext(shell_d - 5, shell_d + 0.01) at(zc - 8, 6) difference() {
                 circle(d = speaker_d + 3.4);

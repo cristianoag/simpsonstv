@@ -26,7 +26,7 @@ touch board, ESP32-S3).
 | --- | --- |
 | 1 | ESP32-4848S040 4-inch 480x480 capacitive touch board, with its stock back cover ([AliExpress](https://s.click.aliexpress.com/e/_c4pL25P8)) |
 | 1 | 8 Ω 2 W speaker with 1.25 mm 2-pin plug, about 28 mm round ([AliExpress](https://s.click.aliexpress.com/e/_c4XmQ3GQ)) |
-| 2 | M3 x 10 mm countersunk self-tapping screws ([AliExpress](https://s.click.aliexpress.com/e/_c4quCj0W)) |
+| 4 | M3 x 10 mm countersunk self-tapping screws ([AliExpress](https://s.click.aliexpress.com/e/_c4quCj0W)) |
 | 1 | microSD card, FAT32 |
 | | Filament in purple/lilac, dark blue and light blue; glue |
 

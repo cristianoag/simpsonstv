@@ -49,16 +49,21 @@ If not, change `board`, `board_t`, `usb_up`, `button_up`, `tf_up` or
 2. Glue the four legs under the cabinet, and the box into its seat on top.
 3. Plug the antennas into the dome and push a ball onto each tip; add a drop of
    glue.
-4. From behind, put `screen_frame` into the front opening.
-5. Lay the TV face down and drop in the board, **ports on the left**.
+4. Lay the TV face down. From behind, lower `screen_frame` about 7 mm towards
+   the knob side of the front opening, so it passes the two screw bosses, then
+   slide it under them and push it into the opening.
+5. Put the board in the same way, **ports towards the port holes**: lower it
+   about 7 mm towards the knob side, then slide it against the wall with the
+   holes.
 6. Put the speaker in the ring on the back cover (a little glue or foam tape
    holds it) and plug it into the board's **speaker** socket (P7), not the
    battery socket (P6), which looks the same.
-7. Stick a bit of 0.2 mm foam tape on the four pegs, hook the two tongues of the
-   back cover into the left wall, close it and drive in the two screws.
+7. Stick a bit of 0.2 mm foam tape on the four pegs, close the back cover (its
+   two fingers go beside the board, on the knob side) and drive in the four
+   screws.
 
 The screws cut their own thread: tighten only until snug. If one will not start,
-run a 2.8 mm drill about 10 mm into the boss hole.
+run a 2.6 mm drill about 10 mm into the boss hole.
 
 ## Customising
 
